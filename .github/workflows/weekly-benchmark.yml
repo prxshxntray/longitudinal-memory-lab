@@ -9,14 +9,14 @@ jobs:
   public-safe-smoke:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: python -m pip install '.[dev,image]'
       - run: python scripts/generate_synthetic_fixtures.py --output build/synthetic-fixtures
       - run: phantom --store build/public-store benchmark --source build/synthetic-fixtures --output build/public-benchmark > benchmark-status.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: benchmark-status
           path: |
@@ -26,8 +26,8 @@ jobs:
     if: ${{ vars.GPU_BENCH_ENABLED == 'true' }}
     runs-on: [self-hosted, gpu, phantom]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/cache@v4
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
         with:
           path: .models/dinov2-base
           key: dinov2-f9e44c814b77203eaa57a6bdbbd535f21ede1415
@@ -35,7 +35,7 @@ jobs:
       - run: phantom models sync dinov2-base --apply
       - run: python scripts/generate_synthetic_fixtures.py --output build/synthetic-fixtures
       - run: phantom --store build/gpu-store benchmark --source build/synthetic-fixtures --output build/gpu-benchmark --semantic-evaluator dinov2-base --model-root .models > gpu-benchmark-status.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: gpu-benchmark-status
           path: |
