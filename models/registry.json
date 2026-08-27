@@ -1,0 +1,38 @@
+{
+  "schema": "phantom.model_registry.v1",
+  "models": [
+    {
+      "id": "siglip2-base-patch16-224",
+      "role": "semantic_encoder",
+      "repository": "google/siglip2-base-patch16-224",
+      "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+      "license": "Apache-2.0",
+      "license_source": "https://huggingface.co/google/siglip2-base-patch16-224",
+      "download_include": ["*.json", "*.model", "*.safetensors", "README.md", ".gitattributes"],
+      "integration_status": "license_approved_not_downloaded",
+      "weight_sha256": null
+    },
+    {
+      "id": "florence-2-base",
+      "role": "structured_visual_parser",
+      "repository": "microsoft/Florence-2-base",
+      "revision": "5ca5edf5bd017b9919c05d08aebef5e4c7ac3bac",
+      "license": "MIT",
+      "license_source": "https://huggingface.co/microsoft/Florence-2-base",
+      "download_include": ["*.json", "*.safetensors", "*.py", "LICENSE", "README.md", "SECURITY.md", "SUPPORT.md", "CODE_OF_CONDUCT.md", ".gitattributes"],
+      "integration_status": "license_approved_not_downloaded",
+      "weight_sha256": null
+    },
+    {
+      "id": "dinov2-base",
+      "role": "independent_visual_evaluator",
+      "repository": "facebook/dinov2-base",
+      "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+      "license": "Apache-2.0",
+      "license_source": "https://github.com/facebookresearch/dinov2/blob/main/MODEL_CARD.md",
+      "download_include": ["*.json", "*.safetensors", "README.md", ".gitattributes"],
+      "integration_status": "approved",
+      "weight_sha256": "d73036b56966966d07975d696bde331762f37297e2f095de8cea0040c3aa0841"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "schema": "phantom.scheduler.v1",
+  "interval_seconds": 3600,
+  "jobs": ["integrity_check", "storage_accounting", "shadow_replay_plan"],
+  "destructive_operations": false,
+  "telemetry": false
+}

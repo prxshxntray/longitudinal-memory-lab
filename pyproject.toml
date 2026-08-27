@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "longitudinal-memory-lab"
+version = "0.1.0"
+description = "A safety-first research framework for longitudinal machine memory."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Longitudinal Memory Lab contributors" }]
+dependencies = []
+
+[project.optional-dependencies]
+image = ["Pillow>=10.4"]
+models = ["huggingface_hub>=1.28,<2"]
+ml = [
+  "accelerate>=1.0",
+  "numpy>=2.0,<2.4",
+  "Pillow>=10.4",
+  "torch>=2.4",
+  "torchvision>=0.19",
+  "transformers>=4.49,<6",
+]
+dev = [
+  "mypy>=1.11",
+  "pytest>=8.3",
+  "pytest-cov>=5.0",
+  "ruff>=0.7",
+]
+
+[project.scripts]
+phantom = "phantom.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["phantom*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+packages = ["phantom"]
+
+[[tool.mypy.overrides]]
+module = ["torch", "torch.*", "numpy", "numpy.*", "transformers", "transformers.*"]
+ignore_missing_imports = true
+follow_imports = "skip"

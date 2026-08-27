@@ -1,0 +1,19 @@
+{
+  "schema": "phantom.training.v1",
+  "curriculum": [
+    "rate_and_reconstruction",
+    "random_packet_truncation",
+    "semantic_preservation",
+    "query_preservation",
+    "surprise_residual_allocation",
+    "schema_conditioning",
+    "replay_adapter_learning",
+    "calibrated_uncertainty"
+  ],
+  "device_preference": ["cuda", "mps", "cpu"],
+  "reference_backend": "byte-histogram-progressive-autoencoder-v1",
+  "random_prefix_truncation": {"minimum": 8, "maximum": 128},
+  "seed": 7,
+  "steps": 100,
+  "destructive_forgetting": false
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "phantom.dataset_registry.v1",
+  "policy": "public-license-audited-and-synthetic-only",
+  "datasets": [
+    {"id": "synthetic-fixtures", "status": "approved", "license": "CC0-1.0", "committed": true},
+    {"id": "kodak", "status": "pending_license_audit", "committed": false},
+    {"id": "div2k", "status": "research_only_not_approved_for_open_training", "license": "academic-research-only", "license_source": "https://data.vision.ee.ethz.ch/cvl/DIV2K/", "committed": false},
+    {"id": "clic", "status": "pending_license_audit", "committed": false},
+    {"id": "open-images-selected", "status": "approved_with_per_image_verification", "license": "CC-BY-2.0-per-image; annotations-CC-BY-4.0", "license_source": "https://storage.googleapis.com/openimages/web/factsfigures_v7.html", "fetcher_revision": "openimages/dataset@077282972acd0ad8628f1526760ad239a38a8a97", "committed": false}
+  ]
+}

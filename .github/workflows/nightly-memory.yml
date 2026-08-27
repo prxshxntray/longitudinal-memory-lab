@@ -1,0 +1,22 @@
+name: Nightly memory regression
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deterministic-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install '.[dev,image]'
+      - run: python -m pytest
+      - run: phantom --store build/nightly-store experiment tests/fixtures --recursive --timewarp 20y --step 90d --output build/nightly-run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nightly-memory-report
+          path: build/nightly-run
