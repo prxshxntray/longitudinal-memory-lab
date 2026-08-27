@@ -117,6 +117,7 @@ def test_model_sync_is_pinned_filtered_and_dry_run(
         commands.append(command)
         return SimpleNamespace(returncode=0, stdout='[{"file":"model.safetensors"}]', stderr="")
 
+    monkeypatch.setattr("phantom.models.shutil.which", lambda _: "/usr/bin/hf")
     monkeypatch.setattr("phantom.models.subprocess.run", fake_run)
     result = sync_model(path, tmp_path / "models", "example")
 
